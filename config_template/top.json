@@ -207,42 +207,42 @@
         "tag": "geosite-adguard",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geosite/tree/rule-set/geosite-adguard.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/tree/rule-set/geosite-adguard.srs",
         "download_detour": "proxy"
       },
       {
         "tag": "geosite-google",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geosite/tree/rule-set/geosite-google.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/tree/rule-set/geosite-google.srs",
         "download_detour": "proxy"
       },
       {
         "tag": "geosite-microsoft",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geosite/tree/rule-set/geosite-microsoft.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/tree/rule-set/geosite-microsoft.srs",
         "download_detour": "proxy"
       },
       {
         "tag": "geosite-apple",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geosite/tree/rule-set/geosite-apple.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/tree/rule-set/geosite-apple.srs",
         "download_detour": "proxy"
       },
       {
         "tag": "geosite-x",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geosite/tree/rule-set/geosite-x.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/tree/rule-set/geosite-x.srs",
         "download_detour": "proxy"
       },
       {
         "tag": "geoip-telegram",
         "type": "remote",
         "format": "binary",
-        "url": "https://github.com/SagerNet/sing-geoip/tree/rule-set/geoip-telegram.srs",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/tree/rule-set/geoip-telegram.srs",
         "download_detour": "proxy"
       }
     ]
