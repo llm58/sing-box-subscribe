@@ -218,19 +218,19 @@
         "outbound": "proxy"
       },
       {
-        "rule_set": "geosite-google"
+        "rule_set": "geosite-google",
         "outbound": "Google"
       },
       {
-        "rule_set": "geosite-x"
+        "rule_set": "geosite-x",
         "outbound": "x"
       },
       {
-        "rule_set": "geoip-telegram"
+        "rule_set": "geoip-telegram",
         "outbound": "telegram"
       },
       {
-        "rule_set": "geosite-microsoft"
+        "rule_set": "geosite-microsoft",
         "outbound": "microsoft"
       },
       {
