@@ -247,34 +247,6 @@
         ],
         "outbound": "direct"
         }
-      {
-        "rule_set": [
-          "geosite-private",
-          "geosite-cn",
-          "geoip-cn",
-          "geosite-adguard",
-          "geosite-google",
-          "geosite-microsoft",
-          "geosite-apple",
-          "geosite-x",
-          "geoip-telegram"
-        ],
-        "outbound": "direct"
-      }
-      {
-        "rule_set": [
-          "geosite-private",
-          "geosite-cn",
-          "geoip-cn",
-          "geosite-adguard",
-          "geosite-google",
-          "geosite-microsoft",
-          "geosite-apple",
-          "geosite-x",
-          "geoip-telegram"
-        ],
-        "outbound": "direct"
-      }
     ],
     "rule_set": [
       {
