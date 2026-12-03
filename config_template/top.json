@@ -74,6 +74,57 @@
       ],
       "default": "auto"
     },
+    {      
+      "type":"selector",
+      "tag":"Google",
+      "outbounds":[
+        "America",
+        "Japan",
+        "Singapore",
+        "TaiWan",
+        "Others"
+      ],
+      "default": "America"
+    },
+    {
+      "type": "selector",
+      "tag": "x",
+      "outbounds": [
+        "auto",
+        "America",
+        "Japan",
+        "Singapore",
+        "TaiWan",
+        "Others"
+      ],
+      "default": "auto"
+    },
+    {
+      "type":"selector",
+      "tag":"telegram",
+      "outbounds":[
+        "auto",
+        "America",
+        "Japan",
+        "Singapore",
+        "TaiWan",
+        "Others"
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "selector",
+      "tag": "microsoft",
+      "outbounds": [
+        "auto",
+        "America",
+        "Japan",
+        "Singapore",
+        "TaiWan",
+        "Others"
+      ],
+      "default": "auto"
+    },
     {
       "tag":"America",
       "type":"selector",
@@ -166,6 +217,50 @@
         "clash_mode": "Global",
         "outbound": "proxy"
       },
+      {
+        "rule_set": "geosite-google"
+        "outbound": "Google"
+      },
+      {
+        "rule_set": "geosite-x"
+        "outbound": "x"
+      },
+      {
+        "rule_set": "geoip-telegram"
+        "outbound": "telegram"
+      },
+      {
+        "rule_set": "geosite-microsoft"
+        "outbound": "microsoft"
+      },
+      {
+        "rule_set": [
+          "geosite-private",
+          "geosite-cn",
+          "geoip-cn",
+          "geosite-adguard",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-apple",
+          "geosite-x",
+          "geoip-telegram"
+        ],
+        "outbound": "direct"
+        }
+      {
+        "rule_set": [
+          "geosite-private",
+          "geosite-cn",
+          "geoip-cn",
+          "geosite-adguard",
+          "geosite-google",
+          "geosite-microsoft",
+          "geosite-apple",
+          "geosite-x",
+          "geoip-telegram"
+        ],
+        "outbound": "direct"
+      }
       {
         "rule_set": [
           "geosite-private",
