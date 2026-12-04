@@ -92,7 +92,7 @@
                     "ChinaDomain", "ChinaIP"
                 ],
                 "type": "remote", "format": "binary",
-                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/{tag}.srs",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs",
                 "update_interval": "24h"
             }
         ],
