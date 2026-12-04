@@ -1,25 +1,8 @@
 {
-  "$schema": "https://sing-box.sagernet.org/schema.json",
-  "log": {
-    "level": "info",
-    "timestamp": true
-    },
-
-   "experimental": {
-     "clash_api": {
-       "external_controller": "127.0.0.1:9090",
-       "external_ui": "zashboard",
-       "secret": "singbox",
-       "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
-       "external_ui_download_detour": "Direct",
-       "default_mode": "Rule"
-     },
-        "cache_file": {
-            "enabled": true,
-            "path": "cache.db",
-            "store_fakeip": true,
-            "store_dns": true
-        }
+    "log": {
+        "level": "info",
+        "output": "sing-box.log",
+        "timestamp": true
     },
 
     "dns": {
@@ -57,25 +40,33 @@
         "final": "cf-doh"
     },
 
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "path": "cache.db",
+            "store_fakeip": true,
+            "store_dns": true
+        }
+    },
+
     "outbounds": [
         { "tag": "Direct", "type": "direct" },
-        { "tag": "Manual", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Direct", "interrupt_exist_connections": true },
-        { "tag": "AI", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan","Others"], "default": "United States", "interrupt_exist_connections": true },
-        { "tag": "Google", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
-        { "tag": "Microsoft", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "United States", "interrupt_exist_connections": true },
-        { "tag": "Social", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Manual", "interrupt_exist_connections": true },
-        { "tag": "Telegram", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Singapore", "interrupt_exist_connections": true },
-        { "tag": "Game", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
-        { "tag": "Emby", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
-        { "tag": "Spotify", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
-        { "tag": "Streaming", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan","Others"], "default": "Manual", "interrupt_exist_connections": true },
-        { "tag": "Final", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
-        {"tag":"Taiwan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"]}]},
-        {"tag":"United States","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇺🇸|US|us|美国|美|United States"]}]},
-        {"tag":"Singapore","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇸🇬|SG|sg|新加坡|狮|Singapore"]}]},
-        {"tag":"Japan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇯🇵|JP|jp|日本|日|Japan"]}]},
-        {"tag":"Others","type":"selector","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["🇹🇼|TW|tw|台湾|臺灣|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"]}]},
-        {"tag":"Auto","type":"urltest","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["网站|地址|剩余|过期|时间|有效"]}],"url": "http://www.gstatic.com/generate_204","interval": "10m","tolerance": 50}
+        { "tag": "Manual", "type": "selector", "outbounds": ["HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Direct", "interrupt_exist_connections": true },
+        { "tag": "AI", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true },
+        { "tag": "Google", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true },
+        { "tag": "Microsoft", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true },
+        { "tag": "Social", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "Telegram", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "Singapore", "interrupt_exist_connections": true },
+        { "tag": "Game", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "Emby", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "Spotify", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "Streaming", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "Final", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+        { "tag": "HongKong", "type": "urltest", "outbounds": [], "interrupt_exist_connections": true },
+        { "tag": "United States", "type": "urltest", "outbounds": [], "interrupt_exist_connections": true },
+        { "tag": "Singapore", "type": "urltest", "outbounds": [], "interrupt_exist_connections": true },
+        { "tag": "Japan", "type": "urltest", "outbounds": [], "interrupt_exist_connections": true },
+        { "tag": "Taiwan", "type": "urltest", "outbounds": [], "interrupt_exist_connections": true }
     ],
 
     "route": {
@@ -92,8 +83,8 @@
                     "ChinaDomain", "ChinaIP"
                 ],
                 "type": "remote", "format": "binary",
-                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs",
-                "update_interval": "24h"
+                "url": "https://github.com/Repcz/Tool/raw/X/sing-box/Rules/{tag}.srs",
+                "update_interval": "1d"
             }
         ],
         "rules": [
@@ -121,7 +112,7 @@
             { "rule_set": ["Spotify"], "action": "route", "outbound": "Spotify" },
             { "rule_set": ["Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
-            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "Taiwan" },
+            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "HongKong" },
             { "action": "resolve" },
             { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
         ],
@@ -136,6 +127,21 @@
             "tag": "default",
             "version": 2,
             "detour": "Manual"
+        }
+    ],
+
+    "services": [
+        {
+            "type": "api",
+            "tag": "sing-box dashboard",
+            "listen": "127.0.0.1",
+            "listen_port": 9091,
+            "secret": "",
+            "access_control_allow_origin": [
+                "http://sing-box-dashboard.sagernet.org",
+                "http://dash.sing-box.app"
+            ],
+            "access_control_allow_private_network": true
         }
     ],
 
@@ -160,7 +166,6 @@
                     "server_port": 7080
                 }
             },
-            "stack": "mixed",
             "auto_route": true
         }
     ]
