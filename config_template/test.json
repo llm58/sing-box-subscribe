@@ -51,7 +51,7 @@
     "outbounds": [
         { "tag": "Direct", "type": "direct" },
         { "tag": "bridge-direct", "type": "bridge" },
-        { "tag": "Manual", "type": "selector", "outbounds": ["HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Direct", "interrupt_exist_connections": true },
+        { "tag": "Manual", "type": "selector", "outbounds": ["Auto", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Auto", "interrupt_exist_connections": true },
         { "tag": "AI", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true },
         { "tag": "Google", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true },
         { "tag": "Microsoft", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true },
@@ -62,13 +62,14 @@
         { "tag": "Spotify", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
         { "tag": "Streaming", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan"], "default": "Manual", "interrupt_exist_connections": true },
         { "tag": "Final", "type": "selector", "outbounds": ["Manual", "HongKong", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
-        {"tag":"HongKong","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇭🇰|HK|hk|香港|港|HongKong"]}]},
-        {"tag":"Taiwan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"]}]},
-        {"tag":"United States","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇺🇸|US|us|美国|美|United States"]}]},
-        {"tag":"Singapore","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇸🇬|SG|sg|新加坡|狮|Singapore"]}]},
-        {"tag":"Japan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇯🇵|JP|jp|日本|日|Japan"]}]},
-        {"tag":"Others","type":"selector","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["🇭🇰|HK|hk|香港|香|🇹🇼|TW|tw|台湾|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"]}]},
-        {"tag":"Auto","type":"urltest","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["网站|地址|剩余|过期|时间|有效"]}],"url": "http://www.gstatic.com/generate_204","interval": "10m","tolerance": 50}],    ],
+        { "tag": "HongKong", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "include", "keywords": ["🇭🇰|HK|hk|香港|港|HongKong"] }] },
+        { "tag": "Taiwan", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "include", "keywords": ["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"] }] },
+        { "tag": "United States", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "include", "keywords": ["🇺🇸|US|us|美国|美|United States"] }] },
+        { "tag": "Singapore", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "include", "keywords": ["🇸🇬|SG|sg|新加坡|狮|Singapore"] }] },
+        { "tag": "Japan", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "include", "keywords": ["🇯🇵|JP|jp|日本|日|Japan"] }] },
+        { "tag": "Others", "type": "selector", "outbounds": ["{all}"], "filter": [{ "action": "exclude", "keywords": ["🇭🇰|HK|hk|香港|香|🇹🇼|TW|tw|台湾|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"] }] },
+        { "tag": "Auto", "type": "urltest", "outbounds": ["{all}"], "filter": [{ "action": "exclude", "keywords": ["网站|地址|剩余|过期|时间|有效"] }], "url": "http://www.gstatic.com/generate_204", "interval": "10m", "tolerance": 50 }
+                 ],
 
     "route": {
         "rule_set": [
@@ -108,7 +109,7 @@
             { "rule_set": ["Spotify"], "action": "route", "outbound": "Spotify" },
             { "rule_set": ["Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
-            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "United States" },
+            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "HongKong" },
             { "action": "resolve" },
             { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
         ],
