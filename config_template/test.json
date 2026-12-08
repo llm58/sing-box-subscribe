@@ -42,12 +42,6 @@
     "strategy": "prefer_ipv4",
     "reverse_mapping": true
   },
-  "http_clients": [
-    {
-      "tag": "rules-via-proxy",
-      "detour": "proxy"
-    }
-  ],
   "inbounds": [
     {
       "type": "tun",
@@ -132,7 +126,7 @@
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
-        "default_domain_resolver": "ali-udp",
+        "default_domain_resolver": "dns-global"
         "final": "Final"
     },
 
@@ -156,32 +150,6 @@
                 "http://dash.sing-box.app"
             ],
             "access_control_allow_private_network": true
-        }
-    ],
-
-    "inbounds": [
-        {
-            "type": "mixed",
-            "tag": "mixed",
-            "listen": "127.0.0.1",
-            "listen_port": 7080
-        },
-        {
-            "type": "tun",
-            "tag": "tun",
-            "address": [
-                "172.18.0.1/30",
-                "fdfe:dcba:9876::1/126"
-            ],
-            "platform": {
-                "http_proxy": {
-                    "enabled": true,
-                    "server": "127.0.0.1",
-                    "server_port": 7080
-                }
-            },
-            "stack": "mixed",
-            "auto_route": true
         }
     ]
 }
