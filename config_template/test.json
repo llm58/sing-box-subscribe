@@ -1,93 +1,149 @@
 {
-    "log": {
-        "level": "info",
-        "output": "sing-box.log",
-        "timestamp": true
-    },
-    "dns": {
-        "servers": [
-            {"tag": "hosts_fix", "type": "hosts", "predefined": {
-                "dns.alidns.com": ["223.5.5.5", "223.6.6.6"],
-                "doh.pub": ["1.12.12.21", "120.53.53.53"],
-                "cloudflare-dns.com": ["1.1.1.1", "1.0.0.1"]}
-            },
-            {"tag": "ali-udp", "type": "udp", "server": "223.5.5.5"},
-            {"tag": "tx-udp", "type": "udp", "server": "119.29.29.29"},
-            {"tag": "ali-doh", "type": "https", "server": "dns.alidns.com", "domain_resolver": "hosts_fix"},
-            {"tag": "tx-doh", "type": "https", "server": "doh.pub", "domain_resolver": "hosts_fix"},
-            {"tag": "cf-doh", "type": "https", "server": "cloudflare-dns.com", "domain_resolver": "hosts_fix", "detour": "𝗣𝗿𝗼𝘅𝘆"},
-            {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15", "inet6_range": "fc00::/18"},
-            {"tag": "local", "type": "local", "neighbor_domain": [".local", ".lan"]}
-        ],
-        "rules": [
-            {"rule_set": ["Reject"], "action": "reject"},
-            {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
-            {"domain_suffix": ["lancache.steamcontent.com", "10099.com.cn", "msftconnecttest.com", "msftncsi.com", "local", "lan", "home", "internal", "corp", "example.com"], "server": "local"},
-            {"clash_mode": "Direct", "action": "route", "server": "local"},
-            {"query_type": ["A", "AAAA"], "action": "route", "server": "fakeip", "rewrite_ttl": 1},
-            {"clash_mode": "Global", "action": "route", "server": "fakeip"},
-            {"action": "evaluate", "server": "ali-doh", "tag": "ali", "speculative": true},
-            {"action": "evaluate", "server": "tx-doh", "tag": "tencent", "speculative": true},
-            {"match_response": "ali", "ip_is_private": true, "action": "reject", "race": true},
-            {"match_response": "tencent", "ip_is_private": true, "action": "reject", "race": true},
-            {"match_response": "ali", "response_rcode": "NOERROR", "action": "respond", "race": true},
-            {"match_response": "tencent", "response_rcode": "NOERROR", "action": "respond", "race": true}
-        ],
-        "reverse_mapping": true,
-        "strategy": "ipv4_only",
-        "optimistic": true,
-        "final": "cf-doh"
-    },
-    "experimental": {
-        "cache_file": {
-            "enabled": true,
-            "path": "cache.db",
-            "store_fakeip": true,
-            "store_dns": true
-        }
-    },
-    "outbounds": [
-        {"tag": "𝗗𝗶𝗿𝗲𝗰𝘁", "type": "direct"},
-        {"tag": "𝗣𝗿𝗼𝘅𝘆", "type": "selector", "outbounds": ["𝗗𝗶𝗿𝗲𝗰𝘁"], "default": "𝗗𝗶𝗿𝗲𝗰𝘁", "interrupt_exist_connections": true},
-        {"tag": "𝗔𝗜", "type": "selector", "outbounds": ["𝗣𝗿𝗼𝘅𝘆"], "default": "𝗣𝗿𝗼𝘅𝘆", "interrupt_exist_connections": true},
-        {"tag": "𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺", "type": "selector", "outbounds": ["𝗣𝗿𝗼𝘅𝘆"], "default": "𝗣𝗿𝗼𝘅𝘆", "interrupt_exist_connections": true},
-        {"tag": "𝗙𝗶𝗻𝗮𝗹", "type": "selector", "outbounds": ["𝗣𝗿𝗼𝘅𝘆", "𝗗𝗶𝗿𝗲𝗰𝘁"], "default": "𝗣𝗿𝗼𝘅𝘆", "interrupt_exist_connections": true}
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "dns-cn",
+        "server": "223.5.5.5",
+        "server_port": 443,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true,
+          "server_name": "dns.alidns.com"
+        },
+        "detour": "direct"
+      },
+      {
+        "type": "https",
+        "tag": "dns-global",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true,
+          "server_name": "cloudflare-dns.com"
+        },
+        "detour": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "geosite-cn",
+        "action": "route",
+        "server": "dns-cn"
+      }
+    ],
+    "final": "dns-global",
+    "strategy": "prefer_ipv4",
+    "reverse_mapping": true
+  },
+  "http_clients": [
+    {
+      "tag": "rules-via-proxy",
+      "detour": "proxy"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "strict_route": true,
+      "dns_mode": "hijack",
+      "stack": "mixed"
+    }
+  ],
+   "outbounds": [
+     { "tag": "Direct", "type": "direct" },
+     { "tag": "Manual", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others","Direct"], "default": "Direct", "interrupt_exist_connections": true },
+     { "tag": "AI", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
+     { "tag": "Google", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
+     { "tag": "Microsoft", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "United States", "interrupt_exist_connections": true },
+     { "tag": "Social", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Manual", "interrupt_exist_connections": true },
+     { "tag": "Telegram", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Singapore", "interrupt_exist_connections": true },
+     { "tag": "Game", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+     { "tag": "Emby", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+     { "tag": "Spotify", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+     { "tag": "Streaming", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Manual", "interrupt_exist_connections": true },
+     { "tag": "Final", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "Manual", "interrupt_exist_connections": true },
+     {"tag":"Taiwan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"]}]},
+     {"tag":"United States","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇺🇸|US|us|美国|美|United States"]}]},
+     {"tag":"Singapore","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇸🇬|SG|sg|新加坡|狮|Singapore"]}]},
+     {"tag":"Japan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇯🇵|JP|jp|日本|日|Japan"]}]},
+     {"tag":"Others","type":"selector","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["🇹🇼|TW|tw|台湾|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"]}]},
+     {"tag":"Auto","type":"urltest","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["网站|地址|剩余|过期|时间|有效"]}],"url": "http://www.gstatic.com/generate_204","interval": "10m","tolerance": 50}
     ],
     "route": {
         "rule_set": [
             {
-                "tag": ["Reject", "AI", "Telegram", "Twitter", "Google", "Microsoft", "Github", "Proxy", "ChinaDomain", "ChinaIP"],
-                "type": "remote",
-                "format": "binary",
+                "tag": [
+                    "Reject",
+                    "AI", "Telegram", "Twitter", "Facebook", "TikTok",
+                    "Steam", "Epic",
+                    "Google", "Microsoft", "Github",
+                    "Emby",
+                    "Spotify", "Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO",
+                    "Proxy", "AppleProxy",
+                    "ChinaDomain", "ChinaIP"
+                ],
+                "type": "remote", "format": "binary",
                 "url": "https://github.com/Repcz/Tool/raw/X/sing-box/Rules/{tag}.srs",
                 "update_interval": "1d"
             }
         ],
         "rules": [
-            {"action": "sniff","sniffer": ["http","tls","quic","dns"]},
-            {"type": "logical","mode": "or","rules": [{"port": 53},{"protocol": "dns"}],"action": "hijack-dns"},
-            {"ip_is_private": true, "action": "route", "outbound": "𝗗𝗶𝗿𝗲𝗰𝘁"},
-            {"clash_mode": "Direct", "action": "route", "outbound": "𝗗𝗶𝗿𝗲𝗰𝘁"},
-            {"clash_mode": "Global", "action": "route", "outbound": "𝗣𝗿𝗼𝘅𝘆"},
-            {"rule_set": ["Reject"], "action": "reject"},
-            {"rule_set": ["AI"], "action": "route", "outbound": "𝗔𝗜"},
-            {"rule_set": ["Telegram"], "action": "route", "outbound": "𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺"},
-            {"rule_set": ["Twitter", "Google", "Microsoft", "Github", "Proxy"], "action": "route", "outbound": "𝗣𝗿𝗼𝘅𝘆"},
-            {"action": "resolve"},
-            {"rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "𝗗𝗶𝗿𝗲𝗰𝘁"}
+            { "action": "sniff", "sniffer": ["http", "tls", "quic", "dns"] },
+            {
+                "type": "logical",
+                "mode": "or",
+                "rules": [
+                    { "port": 53 },
+                    { "protocol": "dns" }
+                ],
+                "action": "hijack-dns"
+            },
+            { "ip_is_private": true, "action": "route", "outbound": "Direct" },
+            { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
+            { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
+            { "rule_set": ["Reject"], "action": "reject" },
+            { "rule_set": ["AI"], "action": "route", "outbound": "AI" },
+            { "rule_set": ["Telegram"], "action": "route", "outbound": "Telegram" },
+            { "rule_set": ["Twitter", "Facebook", "TikTok"], "action": "route", "outbound": "Social" },
+            { "rule_set": ["Steam", "Epic"], "action": "route", "outbound": "Game" },
+            { "rule_set": ["Google"], "action": "route", "outbound": "Google" },
+            { "rule_set": ["Microsoft", "Github"], "action": "route", "outbound": "Microsoft" },
+            { "rule_set": ["Emby"], "action": "route", "outbound": "Emby" },
+            { "rule_set": ["Spotify"], "action": "route", "outbound": "Spotify" },
+            { "rule_set": ["Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO"], "action": "route", "outbound": "Streaming" },
+            { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
+            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "United States" },
+            { "action": "resolve" },
+            { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
         "default_domain_resolver": "ali-udp",
-        "final": "𝗙𝗶𝗻𝗮𝗹"
+        "final": "Final"
     },
+
     "http_clients": [
         {
             "tag": "default",
             "version": 2,
-            "detour": "𝗣𝗿𝗼𝘅𝘆"
+            "detour": "Manual"
         }
     ],
+
     "services": [
         {
             "type": "api",
@@ -102,6 +158,7 @@
             "access_control_allow_private_network": true
         }
     ],
+
     "inbounds": [
         {
             "type": "mixed",
