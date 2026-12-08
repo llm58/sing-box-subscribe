@@ -33,7 +33,7 @@
     ],
     "rules": [
       {
-        "rule_set": "geosite-cn",
+        "rule_set": "ChinaIP",
         "action": "route",
         "server": "dns-cn"
       }
