@@ -207,13 +207,13 @@
       "enabled": true,
       "path": "/etc/sing-box/cache.db",
       "store_fakeip": false
-    },
-
+    }
+  },
    "services": [
     {
       "type": "api",
       "listen": "::",
-      "listen_port": 9999,
+      "listen_port": 9091,
       "secret": "singbox",
       "dashboard": {
         "enabled": true,
