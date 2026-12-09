@@ -79,7 +79,7 @@
       "tag": "direct"
     },
     { "tag": "Google", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
-    { "tag": "Microsoft", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others", "Direct"], "default": "United States", "interrupt_exist_connections": true },
+    { "tag": "Microsoft", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
     { "tag": "AI", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
     { "tag": "Social", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Manual", "interrupt_exist_connections": true },
     { "tag": "Telegram", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "Singapore", "interrupt_exist_connections": true },
