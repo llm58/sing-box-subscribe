@@ -33,7 +33,7 @@
     ],
     "rules": [
       {
-        "rule_set": "ChinaIP",
+        "rule_set": "geosite-cn",
         "action": "route",
         "server": "dns-cn"
       }
@@ -58,7 +58,7 @@
     }
   ],
    "outbounds": [
-     { "tag": "Direct", "type": "direct" },
+     { "tag": "Direct", "type": "direct", "domain_resolver": "dns-cn" },
      { "tag": "Manual", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Others","Direct"], "default": "Direct", "interrupt_exist_connections": true },
      { "tag": "AI", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
      { "tag": "Google", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Others"], "default": "United States", "interrupt_exist_connections": true },
@@ -122,7 +122,8 @@
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
             { "rule_set": ["AppleProxy"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
-            { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
+            { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" },
+            {"rule_set": "geosite-cn", "action": "route", "outbound": "direct" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
