@@ -1,23 +1,24 @@
 {
   "$schema": "https://sing-box.sagernet.org/schema.json",
+
   "log": {
     "disabled": false,
     "level": "info",
     "timestamp": true
   },
 
+  "http_clients": [
+    {
+      "tag": "rule-download",
+      "detour": "proxy"
+    }
+  ],
+
   "dns": {
     "servers": [
       {
-        "type": "udp",
-        "tag": "dns-direct",
-        "server": "223.5.5.5",
-        "server_port": 53,
-        "detour": "direct"
-      },
-      {
         "type": "https",
-        "tag": "dns-proxy",
+        "tag": "remote-doh",
         "server": "1.1.1.1",
         "server_port": 443,
         "path": "/dns-query",
@@ -25,49 +26,40 @@
           "enabled": true,
           "server_name": "cloudflare-dns.com"
         },
-        "detour": "PROXY"
+        "detour": "proxy"
       }
     ],
-
-    "rules": [
-      {
-        "rule_set": [
-          "geosite-cn"
-        ],
-        "action": "route",
-        "server": "dns-direct"
-      },
-      {
-        "rule_set": [
-          "geosite-geolocation-!cn"
-        ],
-        "action": "route",
-        "server": "dns-proxy"
-      }
-    ],
-
-    "final": "dns-proxy",
-    "strategy": "ipv4_only",
-    "reverse_mapping": true,
-    "cache_capacity": 8192,
-    "optimistic": true
+    "final": "remote-doh",
+    "strategy": "prefer_ipv4"
   },
 
   "inbounds": [
     {
       "type": "tun",
       "tag": "tun-in",
-      "interface_name": "singtun",
+      "interface_name": "sb-tun",
+
       "address": [
-        "172.19.0.1/30"
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
       ],
+
       "mtu": 1500,
+
       "auto_route": true,
       "auto_redirect": true,
       "strict_route": true,
-      "stack": "system",
-      "sniff": true,
-      "sniff_override_destination": true
+
+      "route_exclude_address": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "127.0.0.0/8",
+        "169.254.0.0/16",
+        "::1/128",
+        "fc00::/7",
+        "fe80::/10"
+      ]
     }
   ],
 
@@ -76,23 +68,10 @@
       "type": "direct",
       "tag": "direct"
     },
+
     {
       "type": "block",
       "tag": "block"
-    },
-
-    {
-      "type": "selector",
-      "tag": "PROXY",
-      "outbounds": [
-        "all",
-        "United States",
-        "Singapore",
-        "Japan",
-        "Taiwan"
-      ],
-      "default": "United States",
-      "interrupt_exist_connections": false
     },
     {"tag": "AI","type": "selector","outbounds": ["United States", "Singapore", "Japan", "Taiwan"],"default": "United States","interrupt_exist_connections": false},
     {"tag": "Google","type": "selector","outbounds": ["United States", "Singapore", "Japan", "Taiwan"],"default": "United States","interrupt_exist_connections": false},
@@ -114,33 +93,32 @@
   ],
 
   "route": {
-    "default_domain_resolver": {
-      "server": "dns-direct",
-      "strategy": "ipv4_only"
-    },
-
+    "default_http_client": "rule-download",
     "auto_detect_interface": true,
 
     "rules": [
       {
         "action": "sniff"
       },
-
       {
         "protocol": "dns",
         "action": "hijack-dns"
       },
-
       {
         "ip_is_private": true,
         "action": "route",
         "outbound": "direct"
       },
-
       {
         "rule_set": [
-          "geoip-cn",
           "geosite-cn"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geoip-cn"
         ],
         "action": "route",
         "outbound": "direct"
@@ -151,14 +129,7 @@
       { "rule_set": ["Telegram"], "action": "route", "outbound": "Telegram" },
       { "rule_set": ["Twitter", "Facebook", "TikTok"], "action": "route", "outbound": "Social" },
       { "rule_set": ["Netflix", "Disney", "PrimeVideo", "HBO", "Spotify"],"action": "route","outbound": "Streaming"},
-      { "rule_set": ["Steam", "Epic"], "action": "route", "outbound": "Game" },
-      {
-        "rule_set": [
-          "geosite-geolocation-!cn"
-        ],
-        "action": "route",
-        "outbound": "PROXY"
-      }
+      { "rule_set": ["Steam", "Epic"], "action": "route", "outbound": "Game" }
     ],
 
     "rule_set": [
@@ -166,25 +137,17 @@
         "type": "remote",
         "tag": "geosite-cn",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-geolocation-!cn",
-        "format": "binary",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-!cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+        "update_interval": "24h",
+        "http_client": "rule-download"
       },
       {
         "type": "remote",
         "tag": "geoip-cn",
         "format": "binary",
-        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "download_detour": "direct",
-        "update_interval": "24h"
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "update_interval": "24h",
+        "http_client": "rule-download"
       },
       {
         "tag": [
@@ -196,20 +159,20 @@
                 "type": "remote", "format": "binary",
                 "url": "https://github.com/Repcz/Tool/raw/X/sing-box/Rules/{tag}.srs",
                 "update_interval": "1d"
-      }       
+      }
     ],
 
-    "final": "PROXY"
+    "final": "proxy"
   },
 
   "experimental": {
     "cache_file": {
       "enabled": true,
-      "path": "/etc/sing-box/cache.db",
-      "store_fakeip": false
-    },
+      "path": "/etc/sing-box/cache.db"
+    }
+  },
 
-    "clash_api": {
+  "clash_api": {
       "external_controller": "127.0.0.1:9090",
       "external_ui": "ui",
       "secret": "",
@@ -218,6 +181,7 @@
       "default_mode": "rule"
     }
   },
+  
    "services": [
     {
       "type": "api",
