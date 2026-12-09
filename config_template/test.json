@@ -1,21 +1,22 @@
 {
   "$schema": "https://sing-box.sagernet.org/schema.json",
-
   "log": {
     "disabled": false,
     "level": "info",
     "timestamp": true
   },
-
   "http_clients": [
     {
       "tag": "rule-download",
       "detour": "proxy"
     }
   ],
-
   "dns": {
     "servers": [
+      {
+        "type": "local",
+        "tag": "local-dns"
+      },
       {
         "type": "https",
         "tag": "remote-doh",
@@ -29,27 +30,30 @@
         "detour": "proxy"
       }
     ],
+    "rules": [
+      {
+        "rule_set": [
+          "geosite-cn"
+        ],
+        "server": "local-dns"
+      }
+    ],
     "final": "remote-doh",
     "strategy": "prefer_ipv4"
   },
-
   "inbounds": [
     {
       "type": "tun",
       "tag": "tun-in",
       "interface_name": "sb-tun",
-
       "address": [
         "172.19.0.1/30",
         "fdfe:dcba:9876::1/126"
       ],
-
       "mtu": 1500,
-
       "auto_route": true,
       "auto_redirect": true,
       "strict_route": true,
-
       "route_exclude_address": [
         "10.0.0.0/8",
         "172.16.0.0/12",
@@ -62,23 +66,23 @@
       ]
     }
   ],
-
   "outbounds": [
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": [
+        "direct"
+      ]
+    },
     {
       "type": "direct",
       "tag": "direct"
-    },
-
-    {
-      "type": "block",
-      "tag": "block"
     }
   ],
-
   "route": {
+    "default_domain_resolver": "local-dns",
     "default_http_client": "rule-download",
     "auto_detect_interface": true,
-
     "rules": [
       {
         "action": "sniff"
@@ -94,20 +98,13 @@
       },
       {
         "rule_set": [
-          "geosite-cn"
-        ],
-        "action": "route",
-        "outbound": "direct"
-      },
-      {
-        "rule_set": [
+          "geosite-cn",
           "geoip-cn"
         ],
         "action": "route",
         "outbound": "direct"
       }
     ],
-
     "rule_set": [
       {
         "type": "remote",
@@ -126,17 +123,13 @@
         "http_client": "rule-download"
       }
     ],
-
     "final": "proxy"
   },
-
   "experimental": {
     "cache_file": {
       "enabled": true,
       "path": "/etc/sing-box/cache.db"
-    }
-  },
-    "experimental": {
+    },
     "clash_api": {
       "external_controller": "127.0.0.1:9091",
       "external_ui": "ui",
@@ -145,4 +138,5 @@
       "external_ui_download_detour": "direct",
       "default_mode": "rule"
     }
+  }
 }
