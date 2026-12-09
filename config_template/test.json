@@ -67,11 +67,18 @@
     {
       "type": "direct",
       "tag": "direct",
-             "Auto",
-             "United States",
-             "Singapore",
-             "Japan",
-             "Taiwan"
+    },
+
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": [
+        "United States",
+        "Singapore",
+        "Japan",
+        "Taiwan",
+        "Auto"
+      ]
     },
 
     {
