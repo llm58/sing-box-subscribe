@@ -109,7 +109,7 @@
             { "rule_set": ["Emby"], "action": "route", "outbound": "Emby" },
             { "rule_set": ["Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO", "Spotify"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
-            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "HongKong" },
+            { "rule_set": ["AppleProxy"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
             { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
         ],
