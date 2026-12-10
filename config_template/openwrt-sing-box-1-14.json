@@ -137,19 +137,19 @@
             "detour": "Manual"
         }
     ],
-
     "services": [
         {
             "type": "api",
-            "tag": "sing-box dashboard",
             "listen": "::",
             "listen_port": 9091,
             "secret": "singbox",
-            "access_control_allow_origin": [
-                "http://sing-box-dashboard.sagernet.org",
-                "http://dash.sing-box.app"
-            ],
-            "access_control_allow_private_network": true
+            "dashboard": {
+              "enabled": true,
+              "path": "dashboard",
+              "download_url": "https://gh-proxy.com/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip",
+              "http_client": "default",
+              "update_interval": "1d"
+            }
         }
     ]
 }
