@@ -14,7 +14,7 @@
             {"tag": "ali-doh", "type": "https", "server": "dns.alidns.com", "domain_resolver": "hosts_fix"},
             {"tag": "tx-doh", "type": "https", "server": "doh.pub", "domain_resolver": "hosts_fix"},
             {"tag": "cf-doh", "type": "https", "server": "cloudflare-dns.com", "domain_resolver": "hosts_fix", "detour": "United States"},
-            {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15", "inet6_range": "fc00::/18"},
+            {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"},
             {"tag": "local", "type": "local", "neighbor_domain": [".local", ".lan"]}
         ],
         "rules": [
@@ -142,9 +142,9 @@
         {
             "type": "api",
             "tag": "sing-box dashboard",
-            "listen": "127.0.0.1",
+            "listen": "::",
             "listen_port": 9091,
-            "secret": "",
+            "secret": "singbox",
             "access_control_allow_origin": [
                 "http://sing-box-dashboard.sagernet.org",
                 "http://dash.sing-box.app"
