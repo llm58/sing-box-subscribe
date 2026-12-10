@@ -118,7 +118,6 @@
             { "rule_set": ["Google"], "action": "route", "outbound": "Google" },
             { "rule_set": ["Microsoft", "Github"], "action": "route", "outbound": "Microsoft" },
             { "rule_set": ["Emby"], "action": "route", "outbound": "Emby" },
-            { "rule_set": ["Spotify"], "action": "route", "outbound": "Spotify" },
             { "rule_set": ["Bahamut", "Spotify", "Netflix", "Disney", "PrimeVideo", "HBO"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
             { "rule_set": ["AppleProxy"], "action": "route", "outbound": "Manual" },
