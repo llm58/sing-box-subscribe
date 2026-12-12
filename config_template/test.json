@@ -69,7 +69,7 @@
         "rule_set": [
             {
                 "tag": [
-                    "openaI", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot",
+                    "openai", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot",
                      "telegram", "twitter", "facebook", "tikTok",
                     "steam", "epicgames",
                     "google", "google-play", "youtube", "microsoft", "github",
@@ -97,7 +97,7 @@
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
             { "rule_set": ["youtube@ads", "ads-all", "tencent@ads"], "action": "reject" },
-            { "rule_set": ["openaI", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
+            { "rule_set": ["openai", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game" },
             { "rule_set": ["google", "google-play", "youtube"], "action": "route", "outbound": "Google" },
             { "rule_set": ["microsoft", "github"], "action": "route", "outbound": "Microsoft" },
