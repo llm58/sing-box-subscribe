@@ -73,9 +73,9 @@
                      "telegram", "twitter", "facebook", "tiktok",
                     "steam", "epicgames",
                     "google", "google-play", "youtube", "microsoft", "github",
-                    "spotify", "bahamut", "netflix", "disney", "primevideo", "hbo",
+                    "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo",
                     "apple",
-                    "cn", "youtube@ads", "ads-all", "tencent", "tencent@ads"
+                    "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"
                 ],
                 "type": "remote", "format": "binary",
                 "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs",
@@ -96,14 +96,14 @@
             { "ip_is_private": true, "action": "route", "outbound": "Direct" },
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
-            { "rule_set": ["youtube@ads", "ads-all", "tencent@ads"], "action": "reject" },
+            { "rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject" },
             { "rule_set": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game" },
             { "rule_set": ["google", "google-play", "youtube"], "action": "route", "outbound": "Google" },
             { "rule_set": ["microsoft", "github"], "action": "route", "outbound": "Microsoft" },
             { "rule_set": ["telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["twitter", "facebook", "tiktok"], "action": "route", "outbound": "Social" },            
-            { "rule_set": ["bahamut", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
+            { "rule_set": ["bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
             { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" }
