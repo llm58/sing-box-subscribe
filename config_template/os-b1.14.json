@@ -84,7 +84,7 @@
                     "openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot",
                      "telegram", "twitter", "facebook", "tiktok",
                     "steam", "epicgames",
-                    "google", "google-play", "youtube", "microsoft", "github",
+                    "google", "google-play", "youtube", "microsoft", "github", "vercel",
                     "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo",
                     "apple",
                     "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"
@@ -111,7 +111,7 @@
             { "rule_set": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game" },
             { "rule_set": ["google", "google-play", "youtube"], "action": "route", "outbound": "Google" },
-            { "rule_set": ["microsoft", "github"], "action": "route", "outbound": "Microsoft" },
+            { "rule_set": ["microsoft", "github", "vercel"], "action": "route", "outbound": "Microsoft" },
             { "rule_set": ["telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["twitter", "facebook", "tiktok"], "action": "route", "outbound": "Social" },            
             { "rule_set": ["bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
