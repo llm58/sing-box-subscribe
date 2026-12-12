@@ -71,13 +71,13 @@
             {
                 "tag": [
                     "Reject",
-                    "OpenAI", "Anthropic", "Google-Gemini", "Google-DeepMind", "Xai", "Github-Copilot",
+                    "OpenAI", "Anthropic", "Google-gemini", "Google-deepMind", "Xai", "Github-copilot",
                      "Telegram", "Twitter", "Facebook", "TikTok",
                     "Steam", "Epicgames",
-                    "Google", "Google-Play", "Youtube", "Microsoft", "Github",
+                    "Google", "Google-play", "Youtube", "Microsoft", "Github",
                     "Spotify", "Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO",
                     "Proxy", "Apple",
-                    "CN", "Youtube@ads", "Ads-All", "Tencent", "Tencent@Ads"
+                    "Cn", "Youtube@ads", "Ads-all", "Tencent", "Tencent@ads"
                 ],
                 "type": "remote", "format": "binary",
                 "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs",
@@ -98,10 +98,10 @@
             { "ip_is_private": true, "action": "route", "outbound": "Direct" },
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
-            { "rule_set": ["Reject", "Youtube@Ads", "Ads-All", "Tencent@Ads"], "action": "reject" },
-            { "rule_set": ["OpenAI", "Anthropic", "Google-Gemini", "Google-DeepMind", "Xai", "Github-Copilot"], "action": "route", "outbound": "AI" },
+            { "rule_set": ["Reject", "Youtube@Ads", "Ads-all", "Tencent@ads"], "action": "reject" },
+            { "rule_set": ["OpenAI", "Anthropic", "Google-gemini", "Google-deepMind", "Xai", "Github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["Steam", "Epicgames"], "action": "route", "outbound": "Game" },
-            { "rule_set": ["Google", "Google-Play", "Youtube"], "action": "route", "outbound": "Google" },
+            { "rule_set": ["Google", "Google-play", "Youtube"], "action": "route", "outbound": "Google" },
             { "rule_set": ["Microsoft", "Github"], "action": "route", "outbound": "Microsoft" },
             { "rule_set": ["Telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["Twitter", "Facebook", "TikTok"], "action": "route", "outbound": "Social" },            
@@ -109,7 +109,7 @@
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
             { "rule_set": ["Apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
-            { "rule_set": ["CN", "Tencent"], "action": "route", "outbound": "Direct" }
+            { "rule_set": ["Cn", "Tencent"], "action": "route", "outbound": "Direct" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
