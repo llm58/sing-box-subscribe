@@ -73,7 +73,7 @@
                      "telegram", "twitter", "facebook", "tikTok",
                     "steam", "epicgames",
                     "google", "google-play", "youtube", "microsoft", "github",
-                    "spotify", "bahamut", "netflix", "disney", "primeVideo", "hbo",
+                    "spotify", "bahamut", "netflix", "disney", "primevideo", "hbo",
                     "apple",
                     "cn", "youtube@ads", "ads-all", "tencent", "tencent@ads"
                 ],
@@ -103,7 +103,7 @@
             { "rule_set": ["microsoft", "github"], "action": "route", "outbound": "Microsoft" },
             { "rule_set": ["telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["twitter", "facebook", "tikTok"], "action": "route", "outbound": "Social" },            
-            { "rule_set": ["bahamut", "netflix", "disney", "primeVideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
+            { "rule_set": ["bahamut", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
             { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" }
