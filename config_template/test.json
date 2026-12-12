@@ -70,13 +70,12 @@
         "rule_set": [
             {
                 "tag": [
-                    "Reject",
                     "openaI", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot",
                      "telegram", "twitter", "facebook", "tikTok",
                     "steam", "epicgames",
                     "google", "google-play", "youtube", "microsoft", "github",
                     "spotify", "bahamut", "netflix", "disney", "primeVideo", "hbo",
-                    "Proxy", "apple",
+                    "apple",
                     "cn", "youtube@ads", "ads-all", "tencent", "tencent@ads"
                 ],
                 "type": "remote", "format": "binary",
@@ -98,7 +97,7 @@
             { "ip_is_private": true, "action": "route", "outbound": "Direct" },
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
-            { "rule_set": ["Reject", "youtube@ads", "ads-all", "tencent@ads"], "action": "reject" },
+            { "rule_set": ["youtube@ads", "ads-all", "tencent@ads"], "action": "reject" },
             { "rule_set": ["openaI", "anthropic", "google-gemini", "google-deepMind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game" },
             { "rule_set": ["google", "google-play", "youtube"], "action": "route", "outbound": "Google" },
@@ -106,7 +105,6 @@
             { "rule_set": ["telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["twitter", "facebook", "tikTok"], "action": "route", "outbound": "Social" },            
             { "rule_set": ["bahamut", "netflix", "disney", "primeVideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
-            { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
             { "rule_set": ["apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
             { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" }
