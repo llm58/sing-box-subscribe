@@ -108,7 +108,6 @@
             { "ip_is_private": true, "action": "route", "outbound": "Direct" },
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
-            { "rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject" },
             { "rule_set": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot"], "action": "route", "outbound": "AI" },
             { "rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game" },
             { "rule_set": ["google", "google-play", "youtube"], "action": "route", "outbound": "Google" },
@@ -118,7 +117,8 @@
             { "rule_set": ["bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
-            { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" }
+            { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" },
+            { "rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
