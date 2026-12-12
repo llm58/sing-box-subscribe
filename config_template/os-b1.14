@@ -18,7 +18,6 @@
             {"tag": "local", "type": "local", "neighbor_domain": [".local", ".lan"]}
         ],
         "rules": [
-            {"rule_set": ["Reject"], "action": "reject"},
             {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
             {"domain_suffix": ["lancache.steamcontent.com", "10099.com.cn", "msftconnecttest.com", "msftncsi.com", "local", "lan", "home", "internal", "corp", "example.com"], "server": "local"},
             {"clash_mode": "Direct", "action": "route", "server": "local"},
