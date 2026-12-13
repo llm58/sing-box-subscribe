@@ -1,58 +1,45 @@
 {
-  "$schema": "https://sagernet.org",
-  "log": {"level": "info", "output": "sing-box.log", "timestamp": true},
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {"disabled": false, "level": "info", "timestamp": true},
+  "http_clients": [
+    {"tag": "rule-download", "detour": "proxy"}
+  ],
   "dns": {
     "servers": [
-      {"tag": "hosts_fix", "type": "hosts", "predefined": {"https://alidns.com": ["223.5.5.5", "223.6.6.6"], "doh.pub": ["1.12.12.12", "120.53.53.53"], "cloudflare-dns.com": ["1.1.1.1", "1.0.0.1"]}},
-      {"tag": "ali-doh", "type": "https", "server": "https://alidns.com", "domain_resolver": "hosts_fix", "detour": "Direct"},
-      {"tag": "cf-doh", "type": "https", "server": "cloudflare-dns.com", "domain_resolver": "hosts_fix", "detour": "United States"},
-      {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15", "inet6_range": "fc00::/18"},
-      {"tag": "local", "type": "local", "neighbor_domain": [".local", ".lan"]}
+      {"type": "https", "tag": "remote-doh", "server": "1.1.1.1", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "cloudflare-dns.com"}, "detour": "proxy"}
     ],
-    "rules": [
-      {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
-      {"domain_suffix": ["https://steamcontent.com", "10099.com.cn", "msftconnecttest.com", "msftncsi.com", "local", "lan", "home", "internal", "corp"], "action": "route", "server": "local"},
-      {"clash_mode": "Direct", "action": "route", "server": "ali-doh"},
-      {"clash_mode": "Global", "query_type": ["A", "AAAA"], "action": "route", "server": "fakeip", "rewrite_ttl": 1},
-      {"rule_set": ["cn", "tencent", "apple"], "action": "route", "server": "ali-doh"}
-    ],
-    "reverse_mapping": true,
-    "strategy": "ipv4_only",
-    "optimistic": true,
-    "final": "cf-doh"
+    "final": "remote-doh",
+    "strategy": "prefer_ipv4"
   },
   "inbounds": [
-    {"type": "tun", "tag": "tun-in", "interface_name": "singtun", "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"], "mtu": 1500, "auto_route": true, "auto_redirect": true, "strict_route": true, "route_exclude_address": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "::1/128"]}
+    {"type": "tun", "tag": "tun-in", "interface_name": "sb-tun", "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"], "mtu": 1500, "auto_route": true, "auto_redirect": true, "strict_route": true, "route_exclude_address": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "::1/128", "fc00::/7", "fe80::/10"]}
   ],
   "outbounds": [
-    {"tag": "Direct", "type": "direct"},
-    {"tag": "Manual", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Direct"], "interrupt_exist_connections": true},
-    {"tag": "AI", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true},
-    {"tag": "Google", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true},
-    {"tag": "Microsoft", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true},
-    {"tag": "Social", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan"], "default": "Manual", "interrupt_exist_connections": true},
-    {"tag": "Telegram", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan"], "default": "Singapore", "interrupt_exist_connections": true},
-    {"tag": "Game", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true},
-    {"tag": "Emby", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Manual", "interrupt_exist_connections": true},
-    {"tag": "Streaming", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan"], "default": "Manual", "interrupt_exist_connections": true},
-    {"tag": "Final", "type": "selector", "outbounds": ["Manual", "United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true},
-    {"tag": "United States", "type": "selector", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["🇺🇸|US|us|美国|美|United States"]}]},
-    {"tag": "Taiwan", "type": "selector", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"]}]},
-    {"tag": "Japan", "type": "selector", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["🇯🇵|JP|jp|日本|日|Japan"]}]},
-    {"tag": "Singapore", "type": "selector", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["🇸🇬|SG|sg|新加坡|Singapore"]}]},
-    {"tag": "Others", "type": "selector", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["🇹🇼|TW|tw|台湾|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"]}]},
-    {"tag": "Auto", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["网站|地址|剩余|过期|时间|有效"]}], "url": "http://gstatic.com", "interval": "10m", "tolerance": 50}
+    {"type": "direct", "tag": "direct"},
+    {"type": "block", "tag": "block"},
+    {"tag": "AI", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true},
+    {"tag": "Google", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true},
+    {"tag": "Microsoft", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true},
+    {"tag": "Social", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan"], "default": "United States", "interrupt_exist_connections": true},
+    {"tag": "Telegram", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan"], "default": "Singapore", "interrupt_exist_connections": true},
+    {"tag": "Game", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Auto", "Direct"], "default": "Singapore", "interrupt_exist_connections": true},
+    {"tag": "Emby", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "Singapore", "interrupt_exist_connections": true},
+    {"tag": "Streaming", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan"], "default": "Taiwan", "interrupt_exist_connections": true},
+    {"tag": "Final", "type": "selector", "outbounds": ["United States", "Singapore", "Japan", "Taiwan", "Direct"], "default": "United States", "interrupt_exist_connections": true},
+    {"tag":"United States","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇺🇸|US|us|美国|美|United States"], "interrupt_exist_connections": true}]},
+    {"tag":"Taiwan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇹🇼|TW|tw|台湾|臺灣|台|Taiwan"], "interrupt_exist_connections": true}]},
+    {"tag":"Japan","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇯🇵|JP|jp|日本|日|Japan"], "interrupt_exist_connections": true}]},
+    {"tag":"Singapore","type":"selector","outbounds":["{all}"],"filter":[{"action":"include","keywords":["🇸🇬|SG|sg|新加坡|Singapore"], "interrupt_exist_connections": true}]},
+    {"tag":"Others","type":"selector","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["🇹🇼|TW|tw|台湾|台|🇸🇬|SG|sg|新加坡|狮|🇯🇵|JP|jp|日本|日|🇺🇸|US|us|美国|美"]}]},
+    {"tag":"Auto","type":"urltest","outbounds":["{all}"],"filter":[{"action":"exclude","keywords":["网站|地址|剩余|过期|时间|有效"]}],"url": "http://www.gstatic.com/generate_204","interval": "10m","tolerance": 50}
   ],
   "route": {
-    "rule_set": [
-      {"tag": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot", "telegram", "twitter", "facebook", "tiktok", "steam", "epicgames", "google", "google-play", "youtube", "microsoft", "github", "vercel", "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "apple", "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"], "type": "remote", "format": "binary", "url": "https://githubusercontent.com{tag}.srs", "update_interval": "1d"}
-    ],
+    "default_http_client": "rule-download",
+    "auto_detect_interface": true,
     "rules": [
-      {"action": "sniff", "sniffer": ["http", "tls", "quic", "dns"]},
-      {"type": "logical", "mode": "or", "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
-      {"ip_is_private": true, "action": "route", "outbound": "Direct"},
-      {"clash_mode": "Direct", "action": "route", "outbound": "Direct"},
-      {"clash_mode": "Global", "action": "route", "outbound": "Manual"},
+      {"action": "sniff"},
+      {"protocol": "dns", "action": "hijack-dns"},
+      {"ip_is_private": true, "action": "route", "outbound": "direct"},
       {"rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject"},
       {"rule_set": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot"], "action": "route", "outbound": "AI"},
       {"rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game"},
@@ -62,18 +49,18 @@
       {"rule_set": ["twitter", "facebook", "tiktok"], "action": "route", "outbound": "Social"},
       {"rule_set": ["bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming"},
       {"rule_set": ["apple"], "action": "route", "outbound": "United States"},
-      {"rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct"},
-      {"action": "resolve"}
+      {"rule_set": ["cn", "tencent"], "action": "route", "outbound": "direct"}      
     ],
-    "auto_detect_interface": true,
-    "default_http_client": "default",
-    "default_domain_resolver": "cf-doh",
-    "final": "Final"
+    "rule_set": [
+      {"tag": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot", "telegram", "twitter", "facebook", "tiktok", "steam", "epicgames", "google", "google-play", "youtube", "microsoft", "github", "vercel", "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "apple", "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"], "type": "remote", "format": "binary", "url": "https://githubusercontent.com{tag}.srs", "update_interval": "1d"}
+    ],
+    "final": "proxy"
   },
-  "http_clients": [
-    {"tag": "default", "version": 2, "detour": "Manual"}
-  ],
+  "experimental": {
+    "cache_file": {"enabled": true, "path": "/etc/sing-box/cache.db"}
+  },
   "services": [
     {"type": "api", "listen": "::", "listen_port": 9091, "secret": "singbox", "dashboard": {"enabled": true, "path": "dashboard", "download_url": "https://gh-proxy.com", "http_client": "default", "update_interval": "1d"}}
   ]
+
 }
