@@ -77,8 +77,8 @@
                     "Emby",
                     "Spotify", "Bahamut", "Netflix", "Disney", "PrimeVideo", "HBO",
                     "Proxy", "AppleProxy",
-                    "ChinaDomain", "ChinaIP",
-                    "Ads_AWAvenue"
+                    "ChinaDomain", "ChinaIP", "WeChat",
+                    "Ads_SukkaW"
                 ],
                 "type": "remote", "format": "binary",
                 "url": "https://github.com/Repcz/Tool/raw/X/sing-box/Rules/{tag}.srs",
@@ -99,7 +99,7 @@
             { "ip_is_private": true, "action": "route", "outbound": "Direct" },
             { "clash_mode": "Direct", "action": "route", "outbound": "Direct" },
             { "clash_mode": "Global", "action": "route", "outbound": "Manual" },
-            { "rule_set": ["Reject", "Ads_AWAvenue"], "action": "reject" },
+            { "rule_set": ["Reject", "Ads_SukkaW"], "action": "reject" },
             { "rule_set": ["AI"], "action": "route", "outbound": "AI" },
             { "rule_set": ["Telegram"], "action": "route", "outbound": "Telegram" },
             { "rule_set": ["Twitter", "Facebook", "TikTok"], "action": "route", "outbound": "Social" },
@@ -111,7 +111,7 @@
             { "rule_set": ["Proxy"], "action": "route", "outbound": "Manual" },
             { "rule_set": ["AppleProxy"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
-            { "rule_set": ["ChinaDomain", "ChinaIP"], "action": "route", "outbound": "Direct" }
+            { "rule_set": ["ChinaDomain", "ChinaIP", "WeChat"], "action": "route", "outbound": "Direct" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
