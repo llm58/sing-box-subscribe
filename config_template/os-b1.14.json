@@ -52,7 +52,7 @@
       {"rule_set": ["cn", "tencent"], "action": "route", "outbound": "direct"}      
     ],
     "rule_set": [
-      {"tag": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot", "telegram", "twitter", "facebook", "tiktok", "steam", "epicgames", "google", "google-play", "youtube", "microsoft", "github", "vercel", "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "apple", "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"], "type": "remote", "format": "binary", "url": "https://githubusercontent.com{tag}.srs", "update_interval": "1d"}
+      {"tag": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot", "telegram", "twitter", "facebook", "tiktok", "steam", "epicgames", "google", "google-play", "youtube", "microsoft", "github", "vercel", "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "apple", "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"], "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs", "update_interval": "1d"}
     ],
     "final": "proxy"
   },
@@ -60,7 +60,7 @@
     "cache_file": {"enabled": true, "path": "/etc/sing-box/cache.db"}
   },
   "services": [
-    {"type": "api", "listen": "::", "listen_port": 9091, "secret": "singbox", "dashboard": {"enabled": true, "path": "dashboard", "download_url": "https://gh-proxy.com", "http_client": "default", "update_interval": "1d"}}
+    {"type": "api", "listen": "::", "listen_port": 9091, "secret": "singbox", "dashboard": {"enabled": true, "path": "dashboard", "download_url": "https://gh-proxy.com/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip", "http_client": "default", "update_interval": "1d"}}
   ]
 
 }
