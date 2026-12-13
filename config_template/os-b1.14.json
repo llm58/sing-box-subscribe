@@ -20,9 +20,8 @@
         "rules": [
             {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
             {"domain_suffix": ["lancache.steamcontent.com", "10099.com.cn", "msftconnecttest.com", "msftncsi.com", "local", "lan", "home", "internal", "corp", "example.com"], "server": "local"},
-            {"clash_mode": "Direct", "action": "route", "server": "local"},
-            {"query_type": ["A", "AAAA"], "action": "route", "server": "fakeip", "rewrite_ttl": 1},
-            {"clash_mode": "Global", "action": "route", "server": "fakeip"},
+            {"clash_mode": "Direct", "server": "ali-doh"},
+            {"clash_mode": "Global", "query_type": ["A", "AAAA"], "server": "fakeip", "rewrite_ttl": 1},
             {"action": "evaluate", "server": "ali-doh", "tag": "ali"},
             {"action": "evaluate", "server": "tx-doh", "tag": "tencent"},
             {"match_response": "ali", "ip_is_private": true, "action": "reject", "race": true},
@@ -90,7 +89,7 @@
                     "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"
                 ],
                 "type": "remote", "format": "binary",
-                "url": "https://github.com/Repcz/Tool/raw/X/sing-box/Rules/{tag}.srs",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs",
                 "update_interval": "1d"
             }
         ],
@@ -117,12 +116,12 @@
             { "rule_set": ["bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "spotify"], "action": "route", "outbound": "Streaming" },
             { "rule_set": ["apple"], "action": "route", "outbound": "United States" },
             { "action": "resolve" },
-            { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "Direct" },
+            { "rule_set": ["cn", "tencent"], "action": "route", "outbound": "ali-doh" },
             { "rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject" }
         ],
         "auto_detect_interface": true,
         "default_http_client": "default",
-        "default_domain_resolver": "ali-udp",
+        "default_domain_resolver": "ali-doh",
         "final": "Final"
     },
 
