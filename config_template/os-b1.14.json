@@ -6,10 +6,32 @@
   ],
   "dns": {
     "servers": [
-      {"type": "https", "tag": "remote-doh", "server": "1.1.1.1", "server_port": 443, "path": "/dns-query", "tls": {"enabled": true, "server_name": "cloudflare-dns.com"}, "detour": "proxy"}
+            {"tag": "hosts_fix", "type": "hosts", "predefined": {"dns.alidns.com": ["223.5.5.5", "223.6.6.6"], "doh.pub": ["1.12.12.21", "120.53.53.53"], "cloudflare-dns.com": ["1.1.1.1", "1.0.0.1"]}},
+            {"tag": "ali-udp", "type": "udp", "server": "223.5.5.5"},
+            {"tag": "tx-udp", "type": "udp", "server": "119.29.29.29"},
+            {"tag": "ali-doh", "type": "https", "server": "dns.alidns.com", "domain_resolver": "hosts_fix"},
+            {"tag": "tx-doh", "type": "https", "server": "doh.pub", "domain_resolver": "hosts_fix"},
+            {"tag": "cf-doh", "type": "https", "server": "cloudflare-dns.com", "domain_resolver": "hosts_fix", "detour": "United States"},
+            {"tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15", "inet6_range": "fc00::/18"},
+            {"tag": "local", "type": "local", "neighbor_domain": [".local", ".lan"]}
+        ],
+    "rules": [
+            {"query_type": ["HTTPS", "SVCB"], "action": "reject"},
+            {"domain_suffix": ["lancache.steamcontent.com", "10099.com.cn", "msftconnecttest.com", "msftncsi.com", "local", "lan", "home", "internal", "corp", "example.com"], "server": "local"},
+            {"clash_mode": "Direct", "action": "route", "server": "local"},
+            {"query_type": ["A", "AAAA"], "action": "route", "server": "fakeip", "rewrite_ttl": 1},
+            {"clash_mode": "Global", "action": "route", "server": "fakeip"},
+            {"action": "evaluate", "server": "ali-doh", "tag": "ali", "speculative": true},
+            {"action": "evaluate", "server": "tx-doh", "tag": "tencent", "speculative": true},
+            {"match_response": "ali", "ip_is_private": true, "action": "reject", "race": true},
+            {"match_response": "tencent", "ip_is_private": true, "action": "reject", "race": true},
+            {"match_response": "ali", "response_rcode": "NOERROR", "action": "respond", "race": true},
+            {"match_response": "tencent", "response_rcode": "NOERROR", "action": "respond", "race": true}
     ],
-    "final": "remote-doh",
-    "strategy": "prefer_ipv4"
+        "reverse_mapping": true,
+        "strategy": "ipv4_only",
+        "optimistic": true,
+        "final": "cf-doh"
   },
   "inbounds": [
     {"type": "tun", "tag": "tun-in", "interface_name": "sb-tun", "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"], "mtu": 1500, "auto_route": true, "auto_redirect": true, "strict_route": true, "route_exclude_address": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "::1/128", "fc00::/7", "fe80::/10"]}
@@ -37,9 +59,10 @@
     "default_http_client": "rule-download",
     "auto_detect_interface": true,
     "rules": [
-      {"action": "sniff"},
-      {"protocol": "dns", "action": "hijack-dns"},
       {"ip_is_private": true, "action": "route", "outbound": "direct"},
+      { "action": "sniff", "sniffer": ["http", "tls", "quic", "dns"] },
+      { "type": "logical", "mode": "or", "rules": [{ "port": 53 }, { "protocol": "dns" }], "action": "hijack-dns" },
+      { "clash_mode": "direct", "action": "route", "outbound": "direct" },
       {"rule_set": ["youtube@ads", "category-ads-all", "tencent@ads"], "action": "reject"},
       {"rule_set": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot"], "action": "route", "outbound": "AI"},
       {"rule_set": ["steam", "epicgames"], "action": "route", "outbound": "Game"},
@@ -54,7 +77,7 @@
     "rule_set": [
       {"tag": ["openai", "anthropic", "google-gemini", "google-deepmind", "xai", "github-copilot", "telegram", "twitter", "facebook", "tiktok", "steam", "epicgames", "google", "google-play", "youtube", "microsoft", "github", "vercel", "spotify", "bahamut", "category-emby", "netflix", "disney", "primevideo", "hbo", "apple", "cn", "youtube@ads", "category-ads-all", "tencent", "tencent@ads"], "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-{tag}.srs", "update_interval": "1d"}
     ],
-    "final": "proxy"
+    "final": "Final"
   },
   "experimental": {
     "cache_file": {"enabled": true, "path": "/etc/sing-box/cache.db"}
@@ -62,5 +85,4 @@
   "services": [
     {"type": "api", "listen": "::", "listen_port": 9091, "secret": "singbox", "dashboard": {"enabled": true, "path": "dashboard", "download_url": "https://gh-proxy.com/https://github.com/SagerNet/sing-box-dashboard/archive/refs/heads/gh-pages.zip", "http_client": "default", "update_interval": "1d"}}
   ]
-
 }
